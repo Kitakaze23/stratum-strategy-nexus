@@ -20,6 +20,12 @@ function serviceAnalyticsId(slug: string): string {
   return slug.replace(/-/g, "_");
 }
 
+const demoReports: Record<string, { href: string; label: string }> = {
+  "engineering-efficiency": { href: "/examples/engineering-efficiency.html", label: "Пример исследования инженерной эффективности" },
+  "technology-commercialization": { href: "/examples/technology-commercialization.html", label: "Пример коммерческого исследования" },
+  "dispute-expertise": { href: "/examples/dispute-expertise.html", label: "Пример технического заключения" },
+};
+
 const funnelViewsSent = new Set<string>();
 
 export function ServicePage({
@@ -31,6 +37,7 @@ export function ServicePage({
 }) {
   const related = SERVICES_CONTENT.filter((s) => s.slug !== service.slug);
   const serviceId = serviceAnalyticsId(service.slug);
+  const demo = demoReports[service.slug];
 
   useEffect(() => {
     // one funnel view per route visit, even if the component mounts twice
@@ -249,6 +256,12 @@ export function ServicePage({
                 </li>
               ))}
             </ol>
+            {demo ? (
+              <div className="mt-8 border-t border-navy-foreground/20 pt-6">
+                <p className="mb-4 text-sm leading-[1.65] text-navy-foreground/75">Условный демонстрационный документ: примеры анализа, таблиц и выводов. Не клиентский кейс. Доступ без регистрации; можно сохранить в PDF через печать браузера.</p>
+                <a href={demo.href} onClick={() => trackCtaClick("demo_report_open", serviceId)} className="inline-flex min-h-12 items-center rounded-[4px] border border-navy-foreground/40 px-5 font-medium text-navy-foreground hover:underline">{demo.label}</a>
+              </div>
+            ) : null}
           </HomeSection>
         ) : null}
 

@@ -133,6 +133,7 @@ function IndexSections() {
         {c.homeTeam.enabled ? <Founder /> : null}
         {c.homePrinciples.enabled ? <Principles /> : null}
         {c.homeFaq.enabled ? <Faq /> : null}
+        <DemoReports />
         <DecisionResources />
         {c.homeContact.enabled ? <Contact section="homeContact" tone="surface" /> : null}
       </main>
@@ -177,6 +178,32 @@ function DecisionResources() {
             <Link to="/insights" className="mt-6 inline-block font-medium text-primary hover:underline">Все статьи</Link>
           </div>
         ) : null}
+      </div>
+    </section>
+  );
+}
+
+function DemoReports() {
+  const reports = [
+    { href: "/examples/engineering-efficiency.html", title: "Пример исследования инженерной эффективности", description: "Карта потерь, сценарная экономика, чувствительность и критерии пилота." },
+    { href: "/examples/technology-commercialization.html", title: "Пример коммерческого исследования", description: "Сравнение моделей продажи, экономика покупателя и поставщика, план проверки спроса." },
+    { href: "/examples/dispute-expertise.html", title: "Пример технического заключения", description: "Матрица требований, протоколы проверки, карточка расхождения и ограничения выводов." },
+  ];
+  return (
+    <section id="examples" aria-labelledby="examples-title" className="scroll-mt-[76px] border-t border-border py-20 md:py-28">
+      <div className="container-page">
+        <p className="eyebrow">Демонстрационные материалы</p>
+        <h2 id="examples-title" className="mt-5 font-serif text-[1.875rem] font-medium leading-[1.15] md:text-[2.5rem]">Как выглядит результат нашей работы</h2>
+        <p className="mt-6 max-w-3xl leading-[1.7] text-muted-foreground">Три условных исследования, показывающих структуру, глубину анализа и формат выводов. Не клиентские кейсы; доступны без регистрации и могут быть сохранены в PDF через печать браузера.</p>
+        <ul className="mt-8 grid gap-5 md:grid-cols-3">
+          {reports.map((report) => (
+            <li key={report.href} className="flex flex-col rounded-[4px] border border-border p-6">
+              <h3 className="font-semibold leading-[1.4]">{report.title}</h3>
+              <p className="mt-3 text-sm leading-[1.6] text-muted-foreground">{report.description}</p>
+              <a href={report.href} className="mt-auto pt-5 text-sm font-medium text-primary hover:underline">Открыть документ</a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
