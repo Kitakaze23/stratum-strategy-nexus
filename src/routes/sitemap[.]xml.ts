@@ -31,6 +31,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/services/ai-product-review", changefreq: "monthly", priority: "0.8" },
           { path: "/services/dispute-expertise", changefreq: "monthly", priority: "0.8" },
           { path: "/services/legal-support", changefreq: "monthly", priority: "0.8" },
+          { path: "/services/legal-partners", changefreq: "monthly", priority: "0.8" },
           { path: "/services/engineering-efficiency", changefreq: "monthly", priority: "0.8" },
           { path: "/services/technology-commercialization", changefreq: "monthly", priority: "0.8" },
           { path: "/services/decision-sprint", changefreq: "monthly", priority: "0.8" },

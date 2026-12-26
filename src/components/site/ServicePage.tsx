@@ -24,6 +24,7 @@ const demoReports: Record<string, { href: string; label: string }> = {
   "engineering-efficiency": { href: "/examples/engineering-efficiency.html", label: "Пример исследования инженерной эффективности" },
   "technology-commercialization": { href: "/examples/technology-commercialization.html", label: "Пример коммерческого исследования" },
   "dispute-expertise": { href: "/examples/dispute-expertise.html", label: "Пример технического заключения" },
+  "legal-partners": { href: "/examples/dispute-expertise.html", label: "Пример технического заключения" },
 };
 
 const funnelViewsSent = new Set<string>();
@@ -311,6 +312,15 @@ export function ServicePage({
             ) : null}
           </div>
         </HomeSection>
+
+        {service.slug === "dispute-expertise" ? (
+          <HomeSection id="legal-partnership" trackId="legal_partnership" labelledBy="legal-partnership-title" tone="surface">
+            <Eyebrow>Партнёрство</Eyebrow>
+            <SectionTitle id="legal-partnership-title">Для юридических фирм и адвокатов</SectionTitle>
+            <Lead>Подключаемся к согласованному техническому блоку IT-спора. Проверяем материалы, формулируем технические вопросы и готовим независимые выводы; правовая позиция остаётся за вашей командой.</Lead>
+            <Link to="/services/legal-partners" onClick={() => trackCtaClick("legal_partner_open", "dispute_expertise")} className="group mt-6 inline-flex font-medium text-primary hover:underline"><ArrowLink>Условия сотрудничества</ArrowLink></Link>
+          </HomeSection>
+        ) : null}
 
         <Contact tone="surface" />
 

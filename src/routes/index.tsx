@@ -1,5 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { absoluteUrl } from "@/lib/site";
+import { trackCtaClick } from "@/analytics/events";
+import { HomeSection, Eyebrow, SectionTitle, Lead, ArrowLink } from "@/components/site/home/shared";
 
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
@@ -129,6 +131,7 @@ function IndexSections() {
         {c.homeTrust.enabled ? <TrustBlock /> : null}
         {c.homeApproach.enabled ? <Approach /> : null}
         {c.homeExpertise.enabled ? <ExpertiseAreas /> : null}
+        <LegalPartnership />
         {c.homeExperience.enabled ? <IndustryExperience /> : null}
         {c.homeTeam.enabled ? <Founder /> : null}
         {c.homePrinciples.enabled ? <Principles /> : null}
@@ -206,5 +209,27 @@ function DemoReports() {
         </ul>
       </div>
     </section>
+  );
+}
+
+function LegalPartnership() {
+  return (
+    <HomeSection id="legal-partnership" trackId="legal_partnership" labelledBy="legal-partnership-title" tone="surface">
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-6">
+          <Eyebrow>Для юридических фирм</Eyebrow>
+          <SectionTitle id="legal-partnership-title">Ваш технический партнёр в сложных IT-спорах</SectionTitle>
+          <Lead>Вы ведёте правовую позицию. Мы исследуем технические обстоятельства, выполненные работы и соответствие требованиям — независимо от желаемого исхода спора.</Lead>
+          <Link to="/services/legal-partners" onClick={() => trackCtaClick("legal_partner_open", "home")} className="group mt-6 inline-flex font-medium text-primary hover:underline"><ArrowLink>Условия сотрудничества</ArrowLink></Link>
+        </div>
+        <div className="rounded-[4px] border border-border bg-background p-6 sm:p-8 lg:col-span-5 lg:col-start-8">
+          <h3 className="font-serif text-2xl font-medium">Когда подключать Stratum</h3>
+          <ul className="mt-4 divide-y divide-border text-[0.9375rem] leading-[1.65]">
+            {["Спор о качестве и объёме IT-работ","Проверка технических доказательств и заключений","Формулирование вопросов к исследованию","Технологическая экспертиза цифровых активов"].map((item) => <li key={item} className="py-3">{item}</li>)}
+          </ul>
+          <a href="/examples/dispute-expertise.html" onClick={() => trackCtaClick("demo_report_open", "legal_partnership")} className="group mt-4 inline-flex text-sm font-medium text-primary hover:underline"><ArrowLink>Посмотреть условный пример заключения</ArrowLink></a>
+        </div>
+      </div>
+    </HomeSection>
   );
 }

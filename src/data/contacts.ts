@@ -34,6 +34,7 @@ export const SERVICE_LINKS = [
   { to: "/services/decision-sprint", label: "Оценка одного управленческого вопроса" },
   { to: "/services/technical-specification", label: "Разработка ТЗ" },
   { to: "/services/dispute-expertise", label: "Судебная и досудебная экспертиза" },
+  { to: "/services/legal-partners", label: "Для юридических фирм" },
   { to: "/services/ai-product-review", label: "Оценка AI-решения" },
   { to: "/services/legal-support", label: "Права на результаты разработки" },
 ] as const;
