@@ -7,7 +7,7 @@ import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Cta } from "@/components/site/primitives";
 import { Toaster } from "@/components/ui/sonner";
-import { mergeContent } from "@/content/defaults";
+import { getPublicArticles, mergeContent } from "@/content/defaults";
 import { SiteContentProvider, siteContentQuery } from "@/content/useSiteContent";
 import { RETIRED_INSIGHT_SLUGS } from "@/data/insights";
 
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/insights/$slug")({
         : redirect({ to: "/insights", statusCode: 301 });
     }
     const rows = (await context.queryClient.ensureQueryData(siteContentQuery)) ?? {};
-    const article = mergeContent(rows as Record<string, unknown>).articles.articles.find(
+    const article = getPublicArticles(mergeContent(rows as Record<string, unknown>)).find(
       (item) => item.slug === params.slug,
     );
     if (!article) throw notFound();

@@ -1,12 +1,15 @@
 import { Link } from "@tanstack/react-router";
 
 import { trackCtaClick } from "@/analytics/events";
-import { useSection } from "@/content/useSiteContent";
+import { getPublicArticles } from "@/content/defaults";
+import { useSiteContent } from "@/content/useSiteContent";
 
 import { ArrowLink, Eyebrow, HomeSection, Lead, SectionTitle } from "./home/shared";
 
 export function Insights({ showHeading = true }: { showHeading?: boolean }) {
-  const c = useSection("articles");
+  const content = useSiteContent();
+  const c = content.articles;
+  const articles = getPublicArticles(content);
   return (
     <HomeSection id="insights" trackId="insights" labelledBy="insights-title">
       {showHeading ? (
@@ -22,7 +25,7 @@ export function Insights({ showHeading = true }: { showHeading?: boolean }) {
       )}
 
       <ul className="border-b border-border">
-        {c.articles.map((article, index) => (
+        {articles.map((article, index) => (
           <li key={`${article.slug}-${index}`} className="border-t border-border">
             <Link
               to="/insights/$slug"

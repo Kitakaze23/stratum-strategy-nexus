@@ -8,9 +8,9 @@ import { Insights } from "@/components/site/Insights";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteContentProvider, siteContentQuery } from "@/content/useSiteContent";
 
-const TITLE = "Статьи об обосновании IT-инвестиций, ТЗ и выборе подрядчика | Stratum Consulting";
+const TITLE = "Технологический консалтинг и экспертиза — статьи | Stratum Consulting";
 const DESCRIPTION =
-  "Практические материалы для руководителей цифровых проектов: обоснование инвестиций в IT, техническое задание на разработку, сравнение подрядчиков, оценка AI и аудит IT-проекта.";
+  "Материалы об инвестициях, инженерной эффективности, коммерциализации технологий, выборе подрядчиков и независимой технической экспертизе.";
 const URL = absoluteUrl("/insights");
 
 export const Route = createFileRoute("/insights/")({
@@ -49,11 +49,11 @@ function InsightsIndex() {
                 id="insights-page-title"
                 className="mt-6 font-serif text-[2.125rem] font-medium leading-[1.1] md:text-[3rem]"
               >
-                Как принимать решения о цифровых проектах до начала разработки
+                Как принимать обоснованные технологические решения
               </h1>
               <p className="mt-6 max-w-[680px] text-lg leading-[1.7] text-muted-foreground">
-                Практические материалы для руководителей: обоснование инвестиций, выбор решения,
-                техническое задание, работа с подрядчиками и оценка AI.
+                Практические материалы для руководителей: инвестиции, инженерная эффективность,
+                коммерциализация технологий, работа с подрядчиками и техническая экспертиза.
               </p>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { INSIGHTS } from "@/data/insights";
+import { ADVISORY_INSIGHTS, INSIGHTS } from "@/data/insights";
 
 /**
  * Default (built-in) content for every editable section of the site.
@@ -408,6 +408,11 @@ export const SITE_DEFAULTS = {
     successText:
       "Спасибо! Свяжемся с вами в течение одного рабочего дня, чтобы уточнить задачу и договориться о созвоне.",
   },
+  advisoryArticles: {
+    enabled: true,
+    title: "Новые экспертные материалы",
+    articles: clone(ADVISORY_INSIGHTS) as Article[],
+  },
   articles: {
     enabled: true,
     eyebrow: "Статьи",
@@ -465,6 +470,7 @@ export const SECTION_LABELS: Record<SectionKey, string> = {
   homeFaq: "Главная: частые вопросы",
   homeContact: "Главная: финальный блок и форма",
   articles: "Статьи",
+  advisoryArticles: "Новые экспертные материалы",
   contact: "Форма на страницах статей и услуг",
 };
 
@@ -480,4 +486,19 @@ export function mergeContent(rows: Record<string, unknown> | undefined): SiteCon
     }
   }
   return out;
+}
+
+/** Keep the existing CMS article list intact. New publications are controlled
+ * by an independent CMS section; an existing slug always takes precedence. */
+export function getPublicArticles(content: SiteContent): Article[] {
+  const existing = content.articles.articles;
+  const seen = new Set(existing.map((article) => article.slug));
+  const additions = content.advisoryArticles.enabled
+    ? content.advisoryArticles.articles.filter((article) => {
+        if (seen.has(article.slug)) return false;
+        seen.add(article.slug);
+        return true;
+      })
+    : [];
+  return [...additions, ...existing];
 }

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { absoluteUrl } from "@/lib/site";
 
 import { Contact } from "@/components/site/Contact";
@@ -14,7 +14,7 @@ import { Principles } from "@/components/site/home/Principles";
 import { SampleReport, TrustBlock } from "@/components/site/home/SampleAndTrust";
 import { Founder } from "@/components/site/home/Founder";
 import { Toaster } from "@/components/ui/sonner";
-import { mergeContent } from "@/content/defaults";
+import { getPublicArticles, mergeContent } from "@/content/defaults";
 import { SiteContentProvider, siteContentQuery, useSiteContent } from "@/content/useSiteContent";
 
 const TITLE = "Независимая технологическая экспертиза | Stratum Consulting";
@@ -133,10 +133,51 @@ function IndexSections() {
         {c.homeTeam.enabled ? <Founder /> : null}
         {c.homePrinciples.enabled ? <Principles /> : null}
         {c.homeFaq.enabled ? <Faq /> : null}
+        <DecisionResources />
         {c.homeContact.enabled ? <Contact section="homeContact" tone="surface" /> : null}
       </main>
       <Footer />
       <Toaster />
     </>
+  );
+}
+
+function DecisionResources() {
+  const content = useSiteContent();
+  const articles = getPublicArticles(content).slice(0, 3);
+
+  return (
+    <section id="resources" aria-labelledby="resources-title" className="scroll-mt-[76px] border-t border-border py-20 md:py-28">
+      <div className="container-page">
+        <p className="eyebrow">Инструменты руководителя</p>
+        <h2 id="resources-title" className="mt-5 font-serif text-[1.875rem] font-medium leading-[1.15] md:text-[2.5rem]">
+          Подготовьтесь к технологическому решению
+        </h2>
+        <div className="mt-8 rounded-[4px] border border-border bg-surface p-7 md:p-10">
+          <h3 className="font-serif text-2xl font-medium">Карта технологического решения</h3>
+          <p className="mt-4 max-w-3xl leading-[1.7] text-muted-foreground">
+            Десять вопросов для самопроверки и калькулятор условного экономического эффекта. Расчёт выполняется в браузере, без регистрации. Не вводите конфиденциальные данные.
+          </p>
+          <a href="/tools/decision-checklist.html" referrerPolicy="no-referrer" className="mt-6 inline-flex min-h-12 items-center rounded-[4px] bg-primary px-6 font-medium text-primary-foreground hover:opacity-90">
+            Открыть карту решения
+          </a>
+        </div>
+        {articles.length > 0 ? (
+          <div className="mt-12">
+            <h3 className="font-serif text-2xl font-medium">Экспертные статьи</h3>
+            <ul className="mt-6 grid gap-5 md:grid-cols-3">
+              {articles.map((article) => (
+                <li key={article.slug} className="flex flex-col rounded-[4px] border border-border p-6">
+                  <Link to="/insights/$slug" params={{ slug: article.slug }} className="font-semibold leading-[1.4] text-primary hover:underline">{article.title}</Link>
+                  <p className="mt-3 text-sm leading-[1.6] text-muted-foreground">{article.excerpt}</p>
+                  <p className="mt-auto pt-5 text-xs text-muted-foreground">{article.readingTime}</p>
+                </li>
+              ))}
+            </ul>
+            <Link to="/insights" className="mt-6 inline-block font-medium text-primary hover:underline">Все статьи</Link>
+          </div>
+        ) : null}
+      </div>
+    </section>
   );
 }
