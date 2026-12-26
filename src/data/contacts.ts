@@ -30,7 +30,7 @@ export const SERVICE_LINKS = [
   { to: "/services/independent-control", label: "Независимый контроль IT-проекта" },
   { to: "/services/investment-assessment", label: "Обоснование инвестиций" },
   { to: "/services/technical-specification", label: "Разработка ТЗ" },
-  { to: "/services/dispute-expertise", label: "Экспертиза для спора" },
+  { to: "/services/dispute-expertise", label: "Судебная и досудебная экспертиза" },
   { to: "/services/ai-product-review", label: "Оценка AI-решения" },
   { to: "/services/legal-support", label: "Права на результаты разработки" },
 ] as const;

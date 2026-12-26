@@ -14,6 +14,7 @@ import { ArrowLink, Eyebrow, HomeSection, Lead, SectionTitle } from "./shared";
 export function CoreServices() {
   const c = useSection("homeServices");
   const ex = c.express;
+  const contact = useSection("homeContact");
 
   return (
     <HomeSection id="services" trackId="core_services" labelledBy="services-title">
@@ -21,33 +22,45 @@ export function CoreServices() {
       <SectionTitle id="services-title">{c.title}</SectionTitle>
       {c.description ? <Lead>{c.description}</Lead> : null}
 
-      <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {c.items.map((s, i) => (
-          <li
-            key={i}
-            className="flex flex-col rounded-[4px] border border-border bg-background p-6"
-          >
-            <span aria-hidden="true" className="font-serif text-lg text-signal tabular-nums">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <h3 className="mt-3 text-lg font-semibold leading-[1.35]">{s.title}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{s.name}</p>
-            <p className="mt-4 text-[0.9375rem] leading-[1.6] text-foreground/85">{s.lead}</p>
-            <p className="mt-auto pt-6 text-[0.9375rem] font-medium tabular-nums">{s.price}</p>
-            {s.link ? (
-              <Link
-                to={s.link}
-                onClick={() =>
-                  trackServiceClick(s.link.split("/").pop() ?? `service_${i + 1}`, "core_services")
-                }
-                className="group mt-3 inline-flex text-primary underline-offset-4 hover:underline"
+      {[
+        { title: c.advisoryTitle, items: c.advisoryItems },
+        { title: c.expertiseTitle, items: c.items },
+      ].map((group) => (
+        <div key={group.title} className="mt-12">
+          <h3 className="font-serif text-2xl font-medium">{group.title}</h3>
+          <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {group.items.map((s, i) => (
+              <li
+                key={i}
+                className="flex flex-col rounded-[4px] border border-border bg-background p-6"
               >
-                <ArrowLink className="text-sm">{s.linkLabel || "Подробнее"}</ArrowLink>
-              </Link>
-            ) : null}
-          </li>
-        ))}
-      </ol>
+                <span aria-hidden="true" className="font-serif text-lg text-signal tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h4 className="mt-3 text-lg font-semibold leading-[1.35]">{s.title}</h4>
+                <p className="mt-1 text-sm text-muted-foreground">{s.name}</p>
+                <p className="mt-4 text-[0.9375rem] leading-[1.6] text-foreground/85">{s.lead}</p>
+                <p className="mt-auto pt-6 text-[0.9375rem] font-medium tabular-nums">{s.price}</p>
+                {s.link ? (
+                  <Link
+                    to={s.link}
+                    onClick={() =>
+                      trackServiceClick(s.link.split("/").pop() ?? `service_${i + 1}`, "core_services")
+                    }
+                    className="group mt-3 inline-flex text-primary underline-offset-4 hover:underline"
+                  >
+                    <ArrowLink className="text-sm">{s.linkLabel || "Подробнее"}</ArrowLink>
+                  </Link>
+                ) : contact.enabled ? (
+                  <a href="#contact" className="group mt-3 inline-flex text-primary underline-offset-4 hover:underline">
+                    <ArrowLink className="text-sm">Запросить предложение</ArrowLink>
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
 
       {ex ? (
         <article

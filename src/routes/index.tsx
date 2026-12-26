@@ -17,9 +17,9 @@ import { Toaster } from "@/components/ui/sonner";
 import { mergeContent } from "@/content/defaults";
 import { SiteContentProvider, siteContentQuery, useSiteContent } from "@/content/useSiteContent";
 
-const TITLE = "Независимая проверка ТЗ и предложений подрядчиков | Stratum Consulting";
+const TITLE = "Независимая технологическая экспертиза | Stratum Consulting";
 const DESCRIPTION =
-  "Экспресс-проверка технического задания и до трёх предложений подрядчиков: 90 000 ₽, 5 рабочих дней. Независимый консультант для IT-проектов в промышленности, энергетике и нефтегазе — разработку не продаём.";
+  "Независимая оценка технологических инвестиций, инженерной эффективности и коммерческого потенциала разработок. Аудит IT-проектов, судебная и досудебная экспертиза ПО.";
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => ({
@@ -80,14 +80,17 @@ export const Route = createFileRoute("/")({
               name: "Stratum Consulting",
               description: DESCRIPTION,
               areaServed: "RU",
-              slogan: "Надёжное основание для цифровых решений",
+              slogan: "Сложные технологии. Обоснованные решения.",
               serviceType: [
                 "Экспресс-проверка ТЗ и предложений подрядчиков",
                 "Аудит IT-проекта",
                 "Независимый контроль IT-проекта",
                 "Обоснование инвестиций",
                 "Разработка технического задания",
-                "Экспертиза для спора с подрядчиком",
+                "Эффективность инженерных процессов",
+                "Коммерциализация технологий",
+                "Оценка одного управленческого вопроса",
+                "Судебная и досудебная экспертиза IT-проектов и ПО",
               ],
               telephone: "+7 (925) 539-33-53",
               email: "inbox@stratum-consulting.ru",

@@ -10,7 +10,7 @@ import { useSiteContent } from "@/content/useSiteContent";
 import { Cta } from "./primitives";
 import { CONTACTS, NAV_LINKS } from "./contacts";
 
-const CTA_LABEL = "Оставить заявку";
+const CTA_LABEL = "Обсудить задачу";
 const CALL_LABEL = "Позвонить";
 
 /** Hides a nav link when its home-page section is switched off in the admin panel. */
