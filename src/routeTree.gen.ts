@@ -22,6 +22,9 @@ import { Route as ServicesAiProductReviewRouteImport } from './routes/services.a
 import { Route as ServicesDisputeExpertiseRouteImport } from './routes/services.dispute-expertise'
 import { Route as ServicesIndependentControlRouteImport } from './routes/services.independent-control'
 import { Route as ServicesInvestmentAssessmentRouteImport } from './routes/services.investment-assessment'
+import { Route as ServicesEngineeringEfficiencyRouteImport } from './routes/services.engineering-efficiency'
+import { Route as ServicesTechnologyCommercializationRouteImport } from './routes/services.technology-commercialization'
+import { Route as ServicesDecisionSprintRouteImport } from './routes/services.decision-sprint'
 import { Route as ServicesLegalSupportRouteImport } from './routes/services.legal-support'
 import { Route as ServicesMvpReviewRouteImport } from './routes/services.mvp-review'
 import { Route as ServicesProductAuditRouteImport } from './routes/services.product-audit'
@@ -99,6 +102,21 @@ const ServicesInvestmentAssessmentRoute =
     path: '/services/investment-assessment',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesEngineeringEfficiencyRoute = ServicesEngineeringEfficiencyRouteImport.update({
+  id: '/services/engineering-efficiency',
+  path: '/services/engineering-efficiency',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesTechnologyCommercializationRoute = ServicesTechnologyCommercializationRouteImport.update({
+  id: '/services/technology-commercialization',
+  path: '/services/technology-commercialization',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesDecisionSprintRoute = ServicesDecisionSprintRouteImport.update({
+  id: '/services/decision-sprint',
+  path: '/services/decision-sprint',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesLegalSupportRoute = ServicesLegalSupportRouteImport.update({
   id: '/services/legal-support',
   path: '/services/legal-support',
@@ -160,6 +178,9 @@ export interface FileRoutesByFullPath {
   '/services/dispute-expertise': typeof ServicesDisputeExpertiseRoute
   '/services/independent-control': typeof ServicesIndependentControlRoute
   '/services/investment-assessment': typeof ServicesInvestmentAssessmentRoute
+  '/services/engineering-efficiency': typeof ServicesEngineeringEfficiencyRoute
+  '/services/technology-commercialization': typeof ServicesTechnologyCommercializationRoute
+  '/services/decision-sprint': typeof ServicesDecisionSprintRoute
   '/services/legal-support': typeof ServicesLegalSupportRoute
   '/services/mvp-review': typeof ServicesMvpReviewRoute
   '/services/product-audit': typeof ServicesProductAuditRoute
@@ -183,6 +204,9 @@ export interface FileRoutesByTo {
   '/services/dispute-expertise': typeof ServicesDisputeExpertiseRoute
   '/services/independent-control': typeof ServicesIndependentControlRoute
   '/services/investment-assessment': typeof ServicesInvestmentAssessmentRoute
+  '/services/engineering-efficiency': typeof ServicesEngineeringEfficiencyRoute
+  '/services/technology-commercialization': typeof ServicesTechnologyCommercializationRoute
+  '/services/decision-sprint': typeof ServicesDecisionSprintRoute
   '/services/legal-support': typeof ServicesLegalSupportRoute
   '/services/mvp-review': typeof ServicesMvpReviewRoute
   '/services/product-audit': typeof ServicesProductAuditRoute
@@ -208,6 +232,9 @@ export interface FileRoutesById {
   '/services/dispute-expertise': typeof ServicesDisputeExpertiseRoute
   '/services/independent-control': typeof ServicesIndependentControlRoute
   '/services/investment-assessment': typeof ServicesInvestmentAssessmentRoute
+  '/services/engineering-efficiency': typeof ServicesEngineeringEfficiencyRoute
+  '/services/technology-commercialization': typeof ServicesTechnologyCommercializationRoute
+  '/services/decision-sprint': typeof ServicesDecisionSprintRoute
   '/services/legal-support': typeof ServicesLegalSupportRoute
   '/services/mvp-review': typeof ServicesMvpReviewRoute
   '/services/product-audit': typeof ServicesProductAuditRoute
@@ -233,6 +260,9 @@ export interface FileRouteTypes {
     | '/services/dispute-expertise'
     | '/services/independent-control'
     | '/services/investment-assessment'
+    | '/services/engineering-efficiency'
+    | '/services/technology-commercialization'
+    | '/services/decision-sprint'
     | '/services/legal-support'
     | '/services/mvp-review'
     | '/services/product-audit'
@@ -256,6 +286,9 @@ export interface FileRouteTypes {
     | '/services/dispute-expertise'
     | '/services/independent-control'
     | '/services/investment-assessment'
+    | '/services/engineering-efficiency'
+    | '/services/technology-commercialization'
+    | '/services/decision-sprint'
     | '/services/legal-support'
     | '/services/mvp-review'
     | '/services/product-audit'
@@ -280,6 +313,9 @@ export interface FileRouteTypes {
     | '/services/dispute-expertise'
     | '/services/independent-control'
     | '/services/investment-assessment'
+    | '/services/engineering-efficiency'
+    | '/services/technology-commercialization'
+    | '/services/decision-sprint'
     | '/services/legal-support'
     | '/services/mvp-review'
     | '/services/product-audit'
@@ -304,6 +340,9 @@ export interface RootRouteChildren {
   ServicesDisputeExpertiseRoute: typeof ServicesDisputeExpertiseRoute
   ServicesIndependentControlRoute: typeof ServicesIndependentControlRoute
   ServicesInvestmentAssessmentRoute: typeof ServicesInvestmentAssessmentRoute
+  ServicesEngineeringEfficiencyRoute: typeof ServicesEngineeringEfficiencyRoute
+  ServicesTechnologyCommercializationRoute: typeof ServicesTechnologyCommercializationRoute
+  ServicesDecisionSprintRoute: typeof ServicesDecisionSprintRoute
   ServicesLegalSupportRoute: typeof ServicesLegalSupportRoute
   ServicesMvpReviewRoute: typeof ServicesMvpReviewRoute
   ServicesProductAuditRoute: typeof ServicesProductAuditRoute
@@ -409,6 +448,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesInvestmentAssessmentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/engineering-efficiency': {
+      id: '/services/engineering-efficiency'
+      path: '/services/engineering-efficiency'
+      fullPath: '/services/engineering-efficiency'
+      preLoaderRoute: typeof ServicesEngineeringEfficiencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/technology-commercialization': {
+      id: '/services/technology-commercialization'
+      path: '/services/technology-commercialization'
+      fullPath: '/services/technology-commercialization'
+      preLoaderRoute: typeof ServicesTechnologyCommercializationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/decision-sprint': {
+      id: '/services/decision-sprint'
+      path: '/services/decision-sprint'
+      fullPath: '/services/decision-sprint'
+      preLoaderRoute: typeof ServicesDecisionSprintRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/legal-support': {
       id: '/services/legal-support'
       path: '/services/legal-support'
@@ -498,6 +558,9 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesDisputeExpertiseRoute: ServicesDisputeExpertiseRoute,
   ServicesIndependentControlRoute: ServicesIndependentControlRoute,
   ServicesInvestmentAssessmentRoute: ServicesInvestmentAssessmentRoute,
+  ServicesEngineeringEfficiencyRoute: ServicesEngineeringEfficiencyRoute,
+  ServicesTechnologyCommercializationRoute: ServicesTechnologyCommercializationRoute,
+  ServicesDecisionSprintRoute: ServicesDecisionSprintRoute,
   ServicesLegalSupportRoute: ServicesLegalSupportRoute,
   ServicesMvpReviewRoute: ServicesMvpReviewRoute,
   ServicesProductAuditRoute: ServicesProductAuditRoute,

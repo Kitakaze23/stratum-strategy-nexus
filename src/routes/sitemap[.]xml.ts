@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-import { INSIGHTS } from "@/data/insights";
+import { getPublicArticles, mergeContent } from "@/content/defaults";
+import { RETIRED_INSIGHT_SLUGS } from "@/data/insights";
+import { getSiteContentRows } from "@/lib/site-content.functions";
 import { SITE_URL } from "@/lib/site";
 
 const BASE_URL = SITE_URL;
@@ -16,6 +18,10 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
+        // Use the same CMS-aware article list as the article route, including new publications.
+        const rows = await getSiteContentRows().catch(() => ({}));
+        const articleSlugs = [...new Set(getPublicArticles(mergeContent(rows)).map((a) => a.slug))]
+          .filter((slug) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) && !(slug in RETIRED_INSIGHT_SLUGS));
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/services/investment-assessment", changefreq: "monthly", priority: "0.9" },
@@ -25,10 +31,13 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/services/ai-product-review", changefreq: "monthly", priority: "0.8" },
           { path: "/services/dispute-expertise", changefreq: "monthly", priority: "0.8" },
           { path: "/services/legal-support", changefreq: "monthly", priority: "0.8" },
+          { path: "/services/engineering-efficiency", changefreq: "monthly", priority: "0.8" },
+          { path: "/services/technology-commercialization", changefreq: "monthly", priority: "0.8" },
+          { path: "/services/decision-sprint", changefreq: "monthly", priority: "0.8" },
 
           { path: "/insights", changefreq: "weekly", priority: "0.7" },
-          ...INSIGHTS.map((a) => ({
-            path: `/insights/${a.slug}`,
+          ...articleSlugs.map((slug) => ({
+            path: `/insights/${slug}`,
             changefreq: "monthly" as const,
             priority: "0.6",
           })),
